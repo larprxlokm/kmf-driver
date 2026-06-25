@@ -17,3 +17,5 @@ Include mouse.h in your kernel input subsystem.
 Call mouse_init() during your system boot/initialization phase.
 
 In your interrupt handler, collect the 3 bytes from the data port (0x60) and pass them to mouse_decode().
+
+example kernel: https://github.com/larprxlokm/example-kernel-doesnt-boot-
