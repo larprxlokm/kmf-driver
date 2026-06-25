@@ -1,5 +1,4 @@
 #include <stdint.h>
-#include <stddef.h>
 
 #define MOUSE_PORT_DATA 0x60
 #define MOUSE_PORT_STATUS 0x64
@@ -12,15 +11,8 @@ typedef struct {
     uint8_t buttons;
 } mouse_packet_t;
 
-static inline void outb(uint16_t port, uint8_t val) {
-    __asm__ volatile ("outb %0, %1" : : "a"(val), "Nd"(port));
-}
-
-static inline uint8_t inb(uint16_t port) {
-    uint8_t ret;
-    __asm__ volatile ("inb %1, %0" : "=a"(ret) : "Nd"(port));
-    return ret;
-}
+extern uint8_t inb(uint16_t port);
+extern void outb(uint16_t port, uint8_t val);
 
 static void mouse_wait(uint8_t type) {
     if (type == 0) {
